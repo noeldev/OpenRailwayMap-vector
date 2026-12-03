@@ -131,17 +131,6 @@ tags:
   - { tag: 'railway:signal:humping:caption', title: 'Humping caption' }
   - { tag: 'railway:signal:humping:deactivated', title: 'Humping deactivated', type: boolean }
   - { tag: 'railway:signal:humping:form', title: 'Humping form' }
-  - { tag: 'railway:signal:level', title: 'Level' }
-  - { tag: 'railway:signal:level:caption', title: 'Level caption' }
-  - { tag: 'railway:signal:level:deactivated', title: 'Level deactivated', type: boolean }
-  - { tag: 'railway:signal:level:form', title: 'Level form' }
-  - { tag: 'railway:signal:level_distant', title: 'Level distant' }
-  - { tag: 'railway:signal:level_distant:caption', title: 'Level distant caption' }
-  - { tag: 'railway:signal:level_distant:deactivated', title: 'Level distant deactivated', type: boolean }
-  - { tag: 'railway:signal:level_distant:surface', title: 'Level distant surface' }
-  - { tag: 'railway:signal:level_distant:surface:form', title: 'Level distant surface form' }
-  - { tag: 'railway:signal:level_distant:underground', title: 'Level distant underground' }
-  - { tag: 'railway:signal:level_distant:underground:form', title: 'Level distant underground form' }
   - { tag: 'railway:signal:lightbox', title: 'Lightbox' }
   - { tag: 'railway:signal:lightbox:caption', title: 'Lightbox caption' }
   - { tag: 'railway:signal:lightbox:deactivated', title: 'Lightbox deactivated', type: boolean }
@@ -246,6 +235,12 @@ tags:
   - { tag: 'railway:signal:route_distant:ref', title: 'Route distant reference' }
   - { tag: 'railway:signal:route_distant:shape', title: 'Route distant shape' }
   - { tag: 'railway:signal:route_distant:states', title: 'Route distant states', type: array }
+  - { tag: 'railway:signal:route_distant:surface', title: 'Route distant surface' }
+  - { tag: 'railway:signal:route_distant:surface:form', title: 'Route distant surface form' }
+  - { tag: 'railway:signal:route_distant:surface:ref', title: 'Route distant surface reference' }
+  - { tag: 'railway:signal:route_distant:underground', title: 'Route distant underground' }
+  - { tag: 'railway:signal:route_distant:underground:form', title: 'Route distant underground form' }
+  - { tag: 'railway:signal:route_distant:underground:ref', title: 'Route distant underground reference' }
   - { tag: 'railway:signal:route_info', title: 'Route info' }
   - { tag: 'railway:signal:route_info:arrangement', title: 'Route info arrangement' }
   - { tag: 'railway:signal:route_info:caption', title: 'Route info caption' }
@@ -605,8 +600,6 @@ types:
   - { type: snowplow, category: other }
   - { type: wrong_road, category: other, subtypes: [entry, exit] }
   - { type: short_route, category: other }
-  - { type: level, category: other }
-  - { type: level_distant, category: other }
   - { type: route, category: other }
   - { type: route_distant, category: other }
   - { type: brake_test, category: other }
@@ -8880,8 +8873,8 @@ features:
       - default: 'fr/boxes/single'
       - default: 'fr/boxes/single/B'
     tags:
-      - { tag: 'railway:signal:level', value: 'FR:B' }
-      - { tag: 'railway:signal:level:form', value: 'light' }
+      - { tag: 'railway:signal:route', value: 'FR:B' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
 
   - description: Pancarte indiquant la direction de la voie
     country: FR
@@ -8901,7 +8894,7 @@ features:
       - { tag: 'railway:signal:route_info', value: 'FR:track_name' }
       - { tag: 'railway:signal:route_info:form', value: 'sign' }
 
-  # TIND: one container (level_distant=FR:level_indicator) with a surface and
+  # TIND: one container (route_distant=FR:level_indicator) with a surface and
   # an underground branch, each in its own box. Only one box is lit at a time:
   # with both branches, the surface box is drawn lit, above the underground
   # box drawn off.
@@ -8914,11 +8907,11 @@ features:
       - default: 'fr/boxes/medium'
         position: bottom
     tags:
-      - { tag: 'railway:signal:level_distant', value: 'FR:level_indicator' }
-      - { tag: 'railway:signal:level_distant:surface', value: 'FR:TIND' }
-      - { tag: 'railway:signal:level_distant:surface:form', value: 'light' }
-      - { tag: 'railway:signal:level_distant:underground', value: 'FR:TIND' }
-      - { tag: 'railway:signal:level_distant:underground:form', value: 'light' }
+      - { tag: 'railway:signal:route_distant', value: 'FR:level_indicator' }
+      - { tag: 'railway:signal:route_distant:surface', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:surface:form', value: 'light' }
+      - { tag: 'railway:signal:route_distant:underground', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:underground:form', value: 'light' }
 
   - description: TIND
     country: FR
@@ -8927,9 +8920,9 @@ features:
       - default: 'fr/boxes/medium'
       - default: 'fr/boxes/medium/TIND_up'
     tags:
-      - { tag: 'railway:signal:level_distant', value: 'FR:level_indicator' }
-      - { tag: 'railway:signal:level_distant:surface', value: 'FR:TIND' }
-      - { tag: 'railway:signal:level_distant:surface:form', value: 'light' }
+      - { tag: 'railway:signal:route_distant', value: 'FR:level_indicator' }
+      - { tag: 'railway:signal:route_distant:surface', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:surface:form', value: 'light' }
 
   - description: TIND
     country: FR
@@ -8938,9 +8931,9 @@ features:
       - default: 'fr/boxes/medium'
       - default: 'fr/boxes/medium/TIND_down'
     tags:
-      - { tag: 'railway:signal:level_distant', value: 'FR:level_indicator' }
-      - { tag: 'railway:signal:level_distant:underground', value: 'FR:TIND' }
-      - { tag: 'railway:signal:level_distant:underground:form', value: 'light' }
+      - { tag: 'railway:signal:route_distant', value: 'FR:level_indicator' }
+      - { tag: 'railway:signal:route_distant:underground', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:underground:form', value: 'light' }
 
   - description: TLD
     country: FR
