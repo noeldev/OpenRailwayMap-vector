@@ -7205,41 +7205,23 @@ features:
     exampleIcon: 'fr/signals/examples/F-C'
     icon:
       - default: 'fr/signals/F'
+      - default: 'fr/signals/aspects/F-M_cache'
       - match: 'railway:signal:main:states'
         cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-M_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-A_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-VL_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-R_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/F-blank' }
-          - { exact: 'FR:C', value: 'fr/signals/aspects/F-C' }
+          - { exact: 'off', value: 'fr/signals/aspects/F-M_cache' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-S' }
         default: 'fr/signals/aspects/F-C'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/F-O' }
-          - { exact: 'FR:C', value: 'fr/signals/aspects/F-O' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-O_lit' }
         default: 'fr/signals/aspects/F-O'
@@ -7290,49 +7272,27 @@ features:
     exampleIcon: 'fr/signals/examples/H-C'
     icon:
       - default: 'fr/signals/H'
+      - default: 'fr/signals/aspects/H-M_cache'
       - match: 'railway:signal:main:states'
         cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-M_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)', 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-A_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-VL_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-R_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:RR', 'FR:(RR)', 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-RR_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/H-blank' }
-          - { exact: 'FR:C', value: 'fr/signals/aspects/H-C' }
+          - { exact: 'off', value: 'fr/signals/aspects/H-M_cache' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-RR-A' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-R-A' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-RR' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-S' }
         default: 'fr/signals/aspects/H-C'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/H-O' }
-          - { exact: 'FR:C', value: 'fr/signals/aspects/H-O' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-O_lit' }
         default: 'fr/signals/aspects/H-O'
@@ -7384,33 +7344,21 @@ features:
     exampleIcon: 'fr/signals/examples/C-C'
     icon:
       - default: 'fr/signals/C'
+      - default: 'fr/signals/aspects/C-M_cache'
       - match: 'railway:signal:main:states'
         cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-M_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-A_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-VL_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/C-blank' }
+          - { exact: 'off', value: 'fr/signals/aspects/C-M_cache' }
           - { exact: 'FR:C', value: 'fr/signals/aspects/C-C' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-S' }
         default: 'fr/signals/aspects/C-C'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/C-O' }
           - { exact: 'FR:C', value: 'fr/signals/aspects/C-O' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-O_lit' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-O_lit' }
         default: 'fr/signals/aspects/C-O'
@@ -7602,37 +7550,22 @@ features:
       - default: 'fr/signals/F'
       - match: 'railway:signal:main:states'
         cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-M_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-A_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-VL_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-R_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/F-blank' }
+          - { exact: 'off', value: 'fr/signals/F' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-M' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-S' }
         default: 'fr/signals/aspects/F-Cv'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/F-O' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-O' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-O_lit' }
         default: 'fr/signals/aspects/F-O'
@@ -7684,45 +7617,26 @@ features:
       - default: 'fr/signals/H'
       - match: 'railway:signal:main:states'
         cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-M_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)', 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-A_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-VL_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-R_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:RR', 'FR:(RR)', 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-RR_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/H-blank' }
+          - { exact: 'off', value: 'fr/signals/H' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-M' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-RR-A' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-R-A' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-RR' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-S' }
         default: 'fr/signals/aspects/H-Cv'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/H-O' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-O' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-O_lit' }
         default: 'fr/signals/aspects/H-O'
@@ -7775,31 +7689,20 @@ features:
       - default: 'fr/signals/C'
       - match: 'railway:signal:main:states'
         cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-M_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-A_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-VL_cache' }
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/C-blank' }
+          - { exact: 'off', value: 'fr/signals/C' }
           - { exact: 'FR:Cv', value: 'fr/signals/aspects/C-Cv' }
-          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
           - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-M' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-S' }
         default: 'fr/signals/aspects/C-Cv'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/C-O' }
           - { exact: 'FR:Cv', value: 'fr/signals/aspects/C-O' }
-          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
           - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-O' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-O_lit' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-O_lit' }
         default: 'fr/signals/aspects/C-O'
@@ -7995,34 +7898,14 @@ features:
       - &semaphore-f-mask-c
         default: 'fr/signals/aspects/F-C_cache'
       - &semaphore-f-mask-m
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-M_cache' }
-      - &semaphore-f-mask-a
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-A_cache' }
-      - &semaphore-f-mask-vl
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-VL_cache' }
-      - &semaphore-f-mask-r
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/F-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/F-R_cache' }
+        default: 'fr/signals/aspects/F-M_cache'
       - &semaphore-f-lit
         match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/F-blank' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-S' }
+          - { exact: 'off', value: 'fr/signals/aspects/F-M_cache' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
         default: 'fr/signals/aspects/F-S'
       - &semaphore-f-plates
@@ -8052,9 +7935,6 @@ features:
       - *semaphore-f-base
       - *semaphore-f-mask-c
       - *semaphore-f-mask-m
-      - *semaphore-f-mask-a
-      - *semaphore-f-mask-vl
-      - *semaphore-f-mask-r
       - *semaphore-f-lit
       - *semaphore-f-plates
       - *semaphore-f-former-plates
@@ -8071,19 +7951,14 @@ features:
       - *semaphore-f-base
       - *semaphore-f-mask-c
       - *semaphore-f-mask-m
-      - *semaphore-f-mask-a
-      - *semaphore-f-mask-vl
-      - *semaphore-f-mask-r
       - *semaphore-f-lit
       # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/F-O' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-O_lit' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-O_lit' }
         default: 'fr/signals/aspects/F-O_lit'
       - *semaphore-f-plates
@@ -8135,41 +8010,16 @@ features:
       - &semaphore-h-mask-c
         default: 'fr/signals/aspects/H-C_cache'
       - &semaphore-h-mask-m
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-M_cache' }
-      - &semaphore-h-mask-a
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)', 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-A_cache' }
-      - &semaphore-h-mask-vl
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-VL_cache' }
-      - &semaphore-h-mask-r
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-R_cache' }
-      - &semaphore-h-mask-rr
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:RR', 'FR:(RR)', 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/H-RR_cache' }
+        default: 'fr/signals/aspects/H-M_cache'
       - &semaphore-h-lit
         match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/H-blank' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-S' }
+          - { exact: 'off', value: 'fr/signals/aspects/H-M_cache' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-RR-A' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-R-A' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-RR' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
         default: 'fr/signals/aspects/H-S'
       - &semaphore-h-plates
@@ -8199,10 +8049,6 @@ features:
       - *semaphore-h-base
       - *semaphore-h-mask-c
       - *semaphore-h-mask-m
-      - *semaphore-h-mask-a
-      - *semaphore-h-mask-vl
-      - *semaphore-h-mask-r
-      - *semaphore-h-mask-rr
       - *semaphore-h-lit
       - *semaphore-h-plates
       - *semaphore-h-former-plates
@@ -8219,22 +8065,16 @@ features:
       - *semaphore-h-base
       - *semaphore-h-mask-c
       - *semaphore-h-mask-m
-      - *semaphore-h-mask-a
-      - *semaphore-h-mask-vl
-      - *semaphore-h-mask-r
-      - *semaphore-h-mask-rr
       - *semaphore-h-lit
       # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/H-O' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-O_lit' }
         default: 'fr/signals/aspects/H-O_lit'
       - *semaphore-h-plates
@@ -8287,27 +8127,12 @@ features:
       - &semaphore-default-mask-c
         default: 'fr/signals/aspects/C-C_cache'
       - &semaphore-default-mask-m
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-M_cache' }
-      - &semaphore-default-mask-a
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-A_cache' }
-      - &semaphore-default-mask-vl
-        match: 'railway:signal:main:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/C-VL_cache' }
+        default: 'fr/signals/aspects/C-M_cache'
       - &semaphore-default-lit
         match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/C-blank' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-S' }
+          - { exact: 'off', value: 'fr/signals/aspects/C-M_cache' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-M' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
         default: 'fr/signals/aspects/C-S'
       - &semaphore-default-plates
@@ -8336,8 +8161,6 @@ features:
       - *semaphore-default-base
       - *semaphore-default-mask-c
       - *semaphore-default-mask-m
-      - *semaphore-default-mask-a
-      - *semaphore-default-mask-vl
       - *semaphore-default-lit
       - *semaphore-default-plates
       - *semaphore-default-former-plates
@@ -8353,16 +8176,12 @@ features:
       - *semaphore-default-base
       - *semaphore-default-mask-c
       - *semaphore-default-mask-m
-      - *semaphore-default-mask-a
-      - *semaphore-default-mask-vl
       - *semaphore-default-lit
       # Clearing light (oeilleton): lit except while C, Cv or M is shown.
       - match: 'railway:signal:main:states'
         cases:
           - { exact: 'off', value: 'fr/signals/aspects/C-O' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-O_lit' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-O' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-O_lit' }
         default: 'fr/signals/aspects/C-O_lit'
       - *semaphore-default-plates
@@ -8404,28 +8223,11 @@ features:
       - default: 'fr/signals/R'
       - match: 'railway:signal:distant:states'
         cases:
-          - { exact: 'FR:D', value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-D_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-A_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-VL_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-R_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/R-blank' }
+          - { exact: 'off', value: 'fr/signals/R' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/R-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/R-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/R-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/R-VL' }
-          - { exact: 'FR:D', value: 'fr/signals/aspects/R-D' }
         default: 'fr/signals/aspects/R-D'
       - default: 'fr/plates/ID_D'
         position: bottom
@@ -8456,19 +8258,7 @@ features:
       - default: 'fr/signals/aspects/R-D_cache'
       - match: 'railway:signal:distant:states'
         cases:
-          - { any: [ 'FR:A', 'FR:(A)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-A_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-VL_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { any: [ 'FR:R', 'FR:(R)', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/R-blank' }
-          - { regex: '^FR:', value: 'fr/signals/aspects/R-R_cache' }
-      - match: 'railway:signal:distant:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/aspects/R-blank' }
+          - { exact: 'off', value: 'fr/signals/aspects/R-D_cache' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/R-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/R-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/R-A' }
